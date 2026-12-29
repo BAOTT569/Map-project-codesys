@@ -8,7 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-EXPORT_FILE = sys.argv[1] if len(sys.argv) > 1 else r"PLC_FURNACE.export"
+EXPORT_FILE = sys.argv[1] if len(sys.argv) > 1 else r"project.export"
 OUTPUT_JSON = sys.argv[2] if len(sys.argv) > 2 else r"codesys_hmi_export.json"
 
 VISU_GUIDS = {

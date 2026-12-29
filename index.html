@@ -120,6 +120,10 @@
         <i data-lucide="download" class="w-3.5 h-3.5 text-neutral-400"></i>
         <span class="hidden md:inline">Xuất JSON</span>
       </button>
+      <div class="flex items-center rounded-md bg-[#121212] border border-[#2e2e2e] p-0.5 text-[11px] font-semibold shrink-0" title="Switch language / Đổi ngôn ngữ">
+        <button id="btn-lang-vi" type="button" class="px-1.5 py-0.5 rounded transition-colors bg-[#262626] text-emerald-400">VI</button>
+        <button id="btn-lang-en" type="button" class="px-1.5 py-0.5 rounded transition-colors text-neutral-400 hover:text-neutral-200">EN</button>
+      </div>
       <button id="btn-toggle-sidebar" class="lg:hidden p-1.5 rounded-md bg-[#1f1f1f] border border-[#2e2e2e] text-neutral-300" title="Ẩn/Hiện danh sách">
         <i data-lucide="panel-left" class="w-4 h-4"></i>
       </button>
@@ -511,7 +515,7 @@
             <button id="btn-upload-visu-folder" class="px-2 py-1 rounded bg-[#1f1f1f] hover:bg-[#282828] border border-[#2e2e2e] text-neutral-200 text-[11px] font-medium transition-colors whitespace-nowrap" title="Chọn thư mục PlcLogic\visu để nạp ảnh nền, icon van/động cơ và app2.imagepoolcollection.csv">
               Ảnh visu (<span id="hmi-img-count">0</span>)
             </button>
-            <button id="btn-copy-hmi-script" class="px-2 py-1 rounded bg-[#1f1f1f] hover:bg-[#282828] border border-[#2e2e2e] text-neutral-200 text-[11px] font-medium transition-colors whitespace-nowrap" title="Sao chép script Python trích xuất 1:1 tọa độ X/Y/Z, màu sắc, ảnh và biến từ PLC_FURNACE.export">
+            <button id="btn-copy-hmi-script" class="px-2 py-1 rounded bg-[#1f1f1f] hover:bg-[#282828] border border-[#2e2e2e] text-neutral-200 text-[11px] font-medium transition-colors whitespace-nowrap" title="Sao chép script Python trích xuất 1:1 tọa độ X/Y/Z, màu sắc, ảnh và biến từ project.export">
               Copy Script .export
             </button>
             <input id="hmi-search-input" type="text" placeholder="Tìm frame, nút, biến..." class="bg-[#121212] border border-[#262626] focus:border-emerald-500 rounded px-2 py-1 text-[11px] text-neutral-200 outline-none w-36" />
@@ -3938,7 +3942,7 @@ FC_ScaleAnalog := rMin + (INT_TO_REAL(iRaw) / 27648.0) * (rMax - rMin);
 
       if (screens.length === 0) {
         listEl.innerHTML = '<div class="text-center text-neutral-500 py-8 text-xs">Không có trang HMI phù hợp.</div>';
-        detailEl.innerHTML = '<div class="text-center text-neutral-500 py-12 text-xs">Chưa có dữ liệu HMI / WebVisu. Hãy nạp file codesys_hmi_export.json (xuất từ PLC_FURNACE.export).</div>';
+        detailEl.innerHTML = '<div class="text-center text-neutral-500 py-12 text-xs">Chưa có dữ liệu HMI / WebVisu. Hãy nạp file codesys_hmi_export.json (xuất từ project.export).</div>';
         return;
       }
 
@@ -5121,8 +5125,336 @@ print(f"Hoan tat! Xuat {len(screens)} man hinh HMI -> {OUTPUT_JSON}")
       });
     }
 
+
+    // ==================== BILINGUAL I18N ENGINE (VI / EN) ====================
+    const I18N_EXACT = {
+      "Khối:": "Blocks:",
+      "Dây:": "Links:",
+      "Nạp PLCopen XML": "Load PLCopen XML",
+      "Dán XML": "Paste XML",
+      "Xuất JSON": "Export JSON",
+      "Bản đồ 2D": "2D Map",
+      "Phân tích Logic (SFC / Flow)": "Logic Analyzer (SFC / Flow)",
+      "Watcher (Chuỗi 1 chiều)": "Watcher (Call Chain)",
+      "Luồng dữ liệu": "Data Flow",
+      "Thiết bị & Mạng (Device)": "Devices & Network",
+      "HMI / WebVisu": "HMI / WebVisu",
+      "Khối": "Blocks",
+      "Biến": "Vars",
+      "Liên kết": "Links",
+      "Kết nối nhiều": "Most Linked",
+      "Theo loại khối": "By Type",
+      "Nạp lại mẫu": "Reset Sample",
+      "Tải XML mẫu": "Download Sample",
+      "Tâm điểm kết nối (Hub)": "Hub-Centered Layout",
+      "Cụm 2D theo loại": "2D Clusters by Type",
+      "Luồng trái → phải": "Left → Right Flow",
+      "Sắp xếp": "Layout",
+      "Tạm dừng": "Pause",
+      "Tiếp tục": "Resume",
+      "Vừa khung": "Fit View",
+      "Vừa khung nhìn": "Fit to View",
+      "Phóng to": "Zoom In",
+      "Thu nhỏ": "Zoom Out",
+      "Chỉ dây đang chọn": "Selected Links Only",
+      "Số tầng:": "Depth:",
+      "1 tầng": "1 Level",
+      "2 tầng": "2 Levels",
+      "3 tầng": "3 Levels",
+      "Tất cả tầng": "All Levels",
+      "Mở khóa (Esc)": "Unlock (Esc)",
+      "Khóa dò": "Trace Lock",
+      "Khóa dò: ...": "Trace Lock: ...",
+      "Chế độ: Chi tiết chân biến": "Mode: Detailed Variable Pins",
+      "Chế độ: Khối biểu tượng (Thu nhỏ)": "Mode: Compact Block Icons",
+      "Chi tiết đối tượng": "Object Inspector",
+      "Chưa chọn khối": "No block selected",
+      "Phân tích Logic": "Logic Analyzer",
+      "Tìm PRG / GVL": "Find PRG / GVL",
+      "Tìm PRG/GVL": "Find PRG/GVL",
+      "Không có biến": "No variables",
+      "Không có biến khai báo": "No declared variables",
+      "Không có": "None",
+      "Chưa có biến": "No variables yet",
+      "Chưa có khối POU.": "No POU blocks found.",
+      "Không tìm thấy đối tượng.": "No matching objects found.",
+      "Không tìm thấy POU/GVL/DUT nào.": "No POU/GVL/DUT blocks found.",
+      "Top kết nối nhiều nhất": "Top Connected Blocks",
+      "Thân chính": "Main Body",
+      "Sơ đồ mạch CFC / FBD:": "CFC / FBD Schematic:",
+      "Vẽ 1:1 CODESYS": "1:1 CODESYS View",
+      "Mạng lưới HMI": "HMI Network",
+      "Chi tiết biến": "Variable Details",
+      "Nạp HMI JSON": "Load HMI JSON",
+      "Ảnh visu": "Visu Images",
+      "Copy Script .export": "Copy .export Script",
+      "Nhãn biến (X,Y,Z)": "Var Pins (X,Y,Z)",
+      "Hiện nhãn biến (X,Y,Z)": "Show Var Pins (X,Y,Z)",
+      "Lồng Frame con 1:1": "Nest Sub-Frames 1:1",
+      "Lồng Frame con": "Nest Sub-Frames",
+      "Mở trên Bản đồ 2D": "Open on 2D Map",
+      "Mở →": "Open →",
+      "Dò Map": "Locate on Map",
+      "Màn hình": "Screen",
+      "Không có trang HMI phù hợp.": "No matching HMI screens.",
+      "Không có Frame con lồng bên trong.": "No nested sub-frames inside.",
+      "Không có biến trực tiếp.": "No direct variables.",
+      "Chưa có dữ liệu HMI / WebVisu. Hãy nạp file codesys_hmi_export.json (xuất từ project.export).": "No HMI / WebVisu data yet. Load codesys_hmi_export.json (extracted from project.export).",
+      "Chưa có đối tượng nào trong Watcher": "No object loaded in Watcher",
+      "Cả 2 phía (Ai gọi → Gốc → Gọi tới)": "Both Sides (Callers → Root → Callees)",
+      "Chỉ xem Ai gọi (Ngược lên PRG)": "Callers Only (Up to PRG)",
+      "Chỉ xem Gọi tới (Xuôi xuống)": "Callees Only (Downstream)",
+      "Gốc 1 chiều:": "Watcher Root:",
+      "Hiện lại toàn chuỗi": "Show Full Chain",
+      "Xóa": "Clear",
+      "Tất cả": "All",
+      "Chỉ PRG": "PRG Only",
+      "Chỉ GVL / NVL": "GVL / NVL Only",
+      "Chỉ GHI (Write)": "WRITE Only",
+      "Chỉ hiện biến ghi nhiều nơi (>1 Writer)": "Multi-Writer Variables Only (>1 Writer)",
+      "Nguồn ghi (Write)": "Writers (Write)",
+      "Nơi đọc (Read)": "Readers (Read)",
+      "Thao tác": "Actions",
+      "Biến (Nhấn vào dòng để vẽ luồng phía trên)": "Variable (Click row to visualize flow above)",
+      "Đang xem luồng biến:": "Inspecting variable flow:",
+      "Ghi nhiều nơi": "Multi-Writer",
+      "Chưa có khối ghi": "No writer block",
+      "Chưa có khối đọc": "No reader block",
+      "(Chưa có khối ghi — Input ngoài / HMI)": "(No writer block — External Input / HMI)",
+      "(Chưa có khối đọc — Output ngoài)": "(No reader block — External Output)",
+      "Không có luồng dữ liệu phù hợp.": "No matching data flows.",
+      "Sơ đồ mạng phân tầng PLC (Kiểu Siemens)": "Hierarchical PLC Network Topology (Siemens Style)",
+      "Tất cả chuẩn mạng": "All Protocols",
+      "PROFINET (Xanh lá)": "PROFINET (Green)",
+      "EtherCAT / PROFIBUS (Tím hồng)": "EtherCAT / PROFIBUS (Magenta)",
+      "Modbus TCP (Xanh dương)": "Modbus TCP (Blue)",
+      "Module I/O / Chấp hành": "I/O Modules / Actuators",
+      "Thiết bị phần cứng": "Hardware Device",
+      "Không có module con gắn trực tiếp.": "No directly attached sub-modules.",
+      "Cross-Reference • Ưu tiên PRG → GVL/NVL → FB/FUN": "Cross-Reference • Priority: PRG → GVL/NVL → FB/FUN",
+      "Không tìm thấy vị trí gọi phù hợp trong bộ lọc này.": "No matching references in this filter.",
+      "Dán hoặc chỉnh sửa mã PLCopen XML": "Paste or Edit PLCopen XML",
+      "Phân tích & Vẽ sơ đồ": "Parse & Render Diagram",
+      "Hủy": "Cancel",
+      "Thả file PLCopen XML (.xml) vào đây": "Drop PLCopen XML (.xml) file here",
+      "Hỗ trợ file lớn 400.000+ dòng — Map 2D, Logic SFC, Watcher, Data Flow & Device 4 tầng": "Supports large 400,000+ line files — 2D Map, SFC Logic, Watcher, Data Flow & 4-Tier Device Tree",
+      "Đang phân tích file PLCopen XML...": "Parsing PLCopen XML file...",
+      "Đang trích xuất POU, GVL, NVL, Device & giãn khoảng cách": "Extracting POUs, GVLs, NVLs, Devices & computing layout",
+      "Chọn một khối để xem chi tiết, Khóa dò dòng chảy, Phân tích Logic hoặc đưa vào Watcher.": "Select a block to inspect details, enable Trace Lock, open Logic Analyzer, or send to Watcher.",
+      "ĐỐI TƯỢNG ĐANG XEM": "ACTIVE OBJECT",
+      "ĐỌC": "READ",
+      "ĐỌC (READ)": "READ",
+      "GHI": "WRITE",
+      "GHI (WRITE)": "WRITE",
+      "Bước khởi tạo (Initial Step)": "Initial Step",
+      "Bước tuần tự SFC": "SFC Sequential Step",
+      "Hành động bước SFC": "SFC Step Action",
+      "Điều kiện chuyển bước SFC": "SFC Transition Condition",
+      "Tiếp điểm thường mở (NO)": "Normally Open Contact (NO)",
+      "Tiếp điểm thường đóng (NC)": "Normally Closed Contact (NC)",
+      "Cuộn hút đầu ra (Coil)": "Output Coil",
+      "Khối chức năng trong Ladder": "Ladder Function Block",
+      "Kiểm tra điều kiện rẽ nhánh": "Conditional Branch Check",
+      "Chuyển trạng thái (State Machine)": "State Transition (State Machine)",
+      "Gán giá trị / Cập nhật đầu ra": "Assign Value / Update Output",
+      "Vòng lặp xử lý": "Processing Loop",
+      "IF / Tiếp điểm LD": "IF / LD Contact",
+      "Mã nguồn / Khai báo": "Source / Declaration",
+      "Biến toàn cục (GVL / NVL)": "Global Variables (GVL / NVL)",
+      "Kiểu dữ liệu (STRUCT / ENUM)": "Data Type (STRUCT / ENUM)",
+      "Đã sắp xếp lại sơ đồ.": "Diagram layout refreshed.",
+      "Đã tải XML mẫu": "Sample XML downloaded.",
+      "Đã xuất codesys_graph.json": "Exported codesys_graph.json",
+      "Đã copy script Python extract_hmi_from_export.py (VisualElementList + mã Id chuẩn)": "Copied Python script extract_hmi_from_export.py",
+      "Đã tải xuống extract_hmi_from_export.py": "Downloaded extract_hmi_from_export.py",
+      "File XML không hợp lệ hoặc bị lỗi cú pháp XML.": "Invalid XML file or XML syntax error.",
+      "Lỗi khi đọc file XML.": "Error reading XML file.",
+      "File JSON không đúng định dạng HMI hoặc webvisu.cfg.json": "Invalid HMI JSON or webvisu.cfg.json format.",
+      "Chọn thuật toán phân phối khối": "Choose block layout algorithm",
+      "Dán hoặc chỉnh sửa XML trực tiếp": "Paste or edit XML directly",
+      "Xuất dữ liệu đồ thị JSON": "Export graph data as JSON",
+      "Ẩn/Hiện danh sách": "Toggle sidebar",
+      "Tìm FB, PRG, biến...": "Search FB, PRG, var...",
+      "Tìm frame, nút, biến...": "Search frame, button, var...",
+      "Lọc tên biến GVL / NVL / khối...": "Filter GVL / NVL / block name...",
+      "Nạp file codesys_hmi_export.json hoặc webvisu.cfg.json": "Load codesys_hmi_export.json or webvisu.cfg.json",
+      "Chọn thư mục PlcLogic\\visu để nạp ảnh nền, icon van/động cơ và app2.imagepoolcollection.csv": "Select PlcLogic\\visu folder to load backgrounds, valve/motor icons and imagepool CSV",
+      "Sao chép script Python trích xuất 1:1 tọa độ X/Y/Z, màu sắc, ảnh và biến từ project.export": "Copy Python script to extract 1:1 X/Y/Z coordinates, colors, images & variables from project.export",
+      "Khóa dò dòng chảy biến này": "Trace Lock this variable flow",
+      "Tìm nơi gọi biến này trong PRG / GVL / NVL": "Find references of this variable in PRG / GVL / NVL",
+      "Đưa biến/instance vào Watcher": "Send variable/instance to Watcher",
+      "Dán nội dung file": "Paste your",
+      "xuất từ CODESYS. Với file rất lớn (>5MB), hãy dùng nút": "file exported from CODESYS. For very large files (>5MB), use",
+      "hoặc kéo thả trực tiếp file vào màn hình.": "or drag and drop the file directly onto the window.",
+      "Chọn một khối hoặc một biến instance bất kỳ ở Bản đồ 2D rồi nhấn": "Select any block or instance variable on the 2D Map and click",
+      "ở bảng chi tiết bên phải để xem cây gọi 1 chiều gọn gàng, không vòng lặp ngược.": "in the right inspector panel to view a clean one-way call tree.",
+      "Nhấn vào": "Click",
+      "1 khối bất kỳ": "any block",
+      "để tách riêng đường đi của khối đó • Nhấn nền trống để xem lại cả chuỗi": "to isolate its path • Click empty background to show full chain",
+      "File XML này chỉ chứa nhánh": "This XML file only contains branch",
+      "(không có cây phần cứng). Đang suy luận thiết bị từ biến/FB. Để hiện đúng toàn bộ cây EtherCAT / PROFINET / Modbus từ CODESYS, hãy chọn gốc": "(no hardware tree). Inferring devices from variables/FBs. To display the full EtherCAT / PROFINET / Modbus tree from CODESYS, select the root",
+      "(trên cùng) trước khi Export PLCopenXML.": "(top level) before Export PLCopenXML.",
+      "File XML hiện tại chưa có đối tượng đồ họa WebVisu (": "Current XML has no WebVisu graphic elements (",
+      ") nên đang phân tách từ nhóm": ") so it is extracting from group",
+      ". Lưu ý:": ". Note:",
+      "chỉ là bộ vẽ trên trình duyệt, không chứa màn hình HMI. Để lấy đủ mọi Frame, Nút bấm và Script thật, hãy tích chọn": "is only the browser renderer and does not contain HMI screens. To extract all Frames, Buttons and Scripts, select",
+      "khi Export PLCopenXML hoặc bấm": "during Export PLCopenXML or click",
+      "ở góc phải để xuất ra file JSON rồi nạp vào đây.": "at top-right to generate and load the HMI JSON."
+    };
+
+    const I18N_PATTERNS = [
+      [/^Biến & Chân kết nối \((\d+)\)$/, "Variables & Pins ($1)"],
+      [/^Đầu vào \/ Được gọi bởi \((\d+)\)$/, "Inputs / Called By ($1)"],
+      [/^Đầu ra \/ Gọi tới \((\d+)\)$/, "Outputs / Calls ($1)"],
+      [/^Mã nguồn \((.+?) \/ Khai báo\)$/, "Source Code ($1 / Declaration)"],
+      [/^(\d+)\s+liên kết$/, "$1 links"],
+      [/^(\d+)\s+trang \/ Frame HMI$/, "$1 HMI Screens / Frames"],
+      [/^(\d+)\s+phần tử$/, "$1 elements"],
+      [/^(\d+)\s+bước logic$/, "$1 logic steps"],
+      [/^(\d+)\s+luồng biến$/, "$1 variable flows"],
+      [/^(\d+)\s+chân I\/O$/, "$1 I/O pins"],
+      [/^(\d+)\s+\/\s+(\d+)\s+vị trí$/, "$1 / $2 matches"],
+      [/^(\d+)\s+nguồn gọi → 1 gốc → (\d+)\s+đích gọi$/, "$1 callers → 1 root → $2 callees"],
+      [/^(\d+)\s+khối • (\d+)\s+dây \((.+?)\)$/, "$1 blocks • $2 wires ($3)"],
+      [/^Khóa dò:\s*(.+)$/, "Trace Lock: $1"],
+      [/^Nơi gọi biến:\s*(.+)$/, "Variable References: $1"],
+      [/^Nơi gọi khối \/ FB \/ FUN:\s*(.+)$/, "Block / FB / FUN References: $1"],
+      [/^Dòng\s+(\d+)$/, "Line $1"],
+      [/^Mở Frame con:\s*(.+?)\s*→$/, "Open Sub-Frame: $1 →"],
+      [/^Module con \/ Biến liên kết \((\d+)\)$/, "Sub-Modules / Linked Vars ($1)"],
+      [/^KHỐI ĐỌC \((\d+)\)$/, "READERS ($1)"],
+      [/^KHỐI GHI \((\d+)\)$/, "WRITERS ($1)"],
+      [/^Ảnh visu \((\d+)\)$/, "Visu Images ($1)"],
+      [/^Đã nạp (\d+) ảnh từ thư mục visu$/, "Loaded $1 images from visu folder"],
+      [/^Đã nạp (\d+) màn hình HMI thật từ JSON$/, "Loaded $1 HMI screens from JSON"],
+      [/^Đã định vị và khóa dò khối (.+)$/, "Located and trace-locked block $1"],
+      [/^Gọi khối:\s*(.+)$/, "Call block: $1"],
+      [/^Cuộn hút\s+(.+)$/, "Coil $1"],
+      [/^Khối\s+(.+)$/, "Block $1"],
+      [/^\+\s*(\d+)\s+biến khác$/, "+ $1 more vars"],
+      [/^(.+?)\s+\(Suy luận\)$/, "$1 (Inferred)"],
+      [/^Motor \/ Quạt \((.+)\)$/, "Motor / Fan ($1)"],
+      [/^Cảm biến \/ I\/O \((.+)\)$/, "Sensor / I/O ($1)"],
+      [/^(.+?) chưa có phần tử đồ họa\.$/, "$1 has no graphic elements."],
+      [/^(.+?) chưa có lệnh hoặc mã nguồn bên trong\.$/, "$1 has no statements or source code."],
+      [/^Lỗi đọc file JSON:\s*(.*)$/, "Error reading JSON file: $1"],
+      [/^Đã đọc cấu hình WebVisu \((.+)\)$/, "Loaded WebVisu config ($1)"],
+      [/^Đang xử lý ~(.+) dòng XML\.\.\.$/, "Processing ~$1 XML lines..."],
+      [/^([A-Z0-9_\/]+)\s+•\s+(\d+)\s+biến$/, "$1 • $2 vars"],
+      [/^(\d+)\s+fr\s+•\s+(\d+)\s+mục$/, "$1 fr • $2 items"]
+    ];
+
+    let currentUiLang = 'vi';
+    try {
+      const savedLang = localStorage.getItem('codesys_mapper_lang');
+      if (savedLang === 'en' || savedLang === 'vi') currentUiLang = savedLang;
+    } catch (e) {}
+
+    function translateTextViToEn(raw) {
+      if (!raw) return raw;
+      const trimmed = raw.trim();
+      if (!trimmed) return raw;
+      const lead = raw.match(/^\s*/)[0];
+      const trail = raw.match(/\s*$/)[0];
+      if (Object.prototype.hasOwnProperty.call(I18N_EXACT, trimmed)) {
+        return lead + I18N_EXACT[trimmed] + trail;
+      }
+      for (let i = 0; i < I18N_PATTERNS.length; i++) {
+        const [rx, rep] = I18N_PATTERNS[i];
+        if (rx.test(trimmed)) {
+          return lead + trimmed.replace(rx, rep) + trail;
+        }
+      }
+      return raw;
+    }
+
+    let _isTranslatingDom = false;
+    function applyLanguageToNode(root, lang) {
+      if (!root) return;
+      _isTranslatingDom = true;
+      try {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'PRE' || tag === 'CODE' || tag === 'TEXTAREA') {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        let textNode;
+        while ((textNode = walker.nextNode())) {
+          if (textNode._viOrigText === undefined) {
+            textNode._viOrigText = textNode.nodeValue;
+          }
+          const orig = textNode._viOrigText;
+          if (lang === 'en') {
+            const en = translateTextViToEn(orig);
+            if (en !== textNode.nodeValue) textNode.nodeValue = en;
+          } else if (textNode.nodeValue !== orig) {
+            textNode.nodeValue = orig;
+          }
+        }
+        const els = root.nodeType === 1 ? [root, ...root.querySelectorAll('[placeholder],[title]')] : [];
+        for (let i = 0; i < els.length; i++) {
+          const el = els[i];
+          if (el.hasAttribute('placeholder')) {
+            if (el.dataset.viPlaceholder === undefined) el.dataset.viPlaceholder = el.getAttribute('placeholder');
+            const origPh = el.dataset.viPlaceholder;
+            el.setAttribute('placeholder', lang === 'en' ? translateTextViToEn(origPh) : origPh);
+          }
+          if (el.hasAttribute('title')) {
+            if (el.dataset.viTitle === undefined) el.dataset.viTitle = el.getAttribute('title');
+            const origTitle = el.dataset.viTitle;
+            el.setAttribute('title', lang === 'en' ? translateTextViToEn(origTitle) : origTitle);
+          }
+        }
+      } finally {
+        _isTranslatingDom = false;
+      }
+    }
+
+    function setUiLanguage(lang) {
+      currentUiLang = lang === 'en' ? 'en' : 'vi';
+      document.documentElement.lang = currentUiLang;
+      try { localStorage.setItem('codesys_mapper_lang', currentUiLang); } catch (e) {}
+      const btnVi = document.getElementById('btn-lang-vi');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (btnVi && btnEn) {
+        btnVi.className = currentUiLang === 'vi'
+          ? 'px-1.5 py-0.5 rounded transition-colors bg-[#262626] text-emerald-400'
+          : 'px-1.5 py-0.5 rounded transition-colors text-neutral-400 hover:text-neutral-200';
+        btnEn.className = currentUiLang === 'en'
+          ? 'px-1.5 py-0.5 rounded transition-colors bg-[#262626] text-emerald-400'
+          : 'px-1.5 py-0.5 rounded transition-colors text-neutral-400 hover:text-neutral-200';
+      }
+      applyLanguageToNode(document.body, currentUiLang);
+    }
+
+    function initLanguageToggle() {
+      const btnVi = document.getElementById('btn-lang-vi');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (btnVi) btnVi.addEventListener('click', () => setUiLanguage('vi'));
+      if (btnEn) btnEn.addEventListener('click', () => setUiLanguage('en'));
+
+      let rafPending = false;
+      const obs = new MutationObserver(() => {
+        if (_isTranslatingDom || currentUiLang !== 'en' || rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          if (currentUiLang === 'en') applyLanguageToNode(document.body, 'en');
+        });
+      });
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      setUiLanguage(currentUiLang);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       initEvents();
+      initLanguageToggle();
       loadXmlIntoAppAsync(SAMPLE_PLCOPEN_XML, 'RollingLine_PLC.project');
     });
   </script>
