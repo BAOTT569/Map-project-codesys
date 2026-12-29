@@ -2,6 +2,8 @@
 
 [English](#english) | [Tiếng Việt](#tiếng-việt)
 
+> **Live Web App (GitHub Pages):** [https://baott569.github.io/Map-project-codesys/](https://www.google.com/search?q=https%3A%2F%2Fbaott569.github.io%2FMap-project-codesys%2F)
+
 ---
 
 ## English
@@ -21,37 +23,36 @@ An interactive 2D web tool for analyzing, signal-tracing, and visualizing large-
   - Loads local `visu` image folders (`SVG` / `PNG` / `BMP`) to render real backgrounds and equipment graphics.
   - Supports free drag-to-pan and wheel-to-zoom navigation.
   - Click **Find PRG / GVL** on any HMI element to jump directly to the target node on the 2D Map with Trace Lock enabled.
+- **Bilingual UI (`VI` / `EN`)**: Switch instantly between Vietnamese and English directly from the top toolbar.
 
 ### Project Structure
 
 ```text
-map-project-codesys/
-├── git/                                             # Animated GIF tutorials
-│   ├── Cach mo server.gif
-│   ├── Huong dan xuat file projcet codesys.gif
-│   └── Cach xuat file json HMI tu file project.gif
+Map-project-codesys/
+├── index.html                          # Main web app (browser / GitHub Pages)
+├── server.py                           # Local offline Python HTTP server
 ├── scripts/
-│   └── extract_hmi_from_export.py                   # Extracts WebVisu HMI JSON from CODESYS .export
-├── index.html                                       # Main web app (browser / GitHub Pages)
-├── server.py                                        # Local offline Python HTTP server
-├── README.md                                        # Bilingual documentation (EN / VI)
-├── LICENSE                                          # MIT License
-└── .gitignore                                       # Protects proprietary PLC files from Git commits
+│   └── extract_hmi_from_export.py      # Extracts WebVisu HMI JSON from CODESYS .export
+├── README.md                           # Bilingual documentation (EN / VI)
+├── LICENSE                             # MIT License
+└── .gitignore                          # Protects proprietary PLC files from Git commits
 ```
 
 ### Quick Start
 
 #### Option 1: Run Online via GitHub Pages
-Once GitHub Pages is enabled for your repository, open:
+Open directly in your browser without any installation:
 
 ```text
-https://<your-username>.github.io/<your-repo>/
+https://baott569.github.io/Map-project-codesys/
 ```
 
 #### Option 2: Run Locally (Offline) with `server.py`
-Requires **Python 3** (standard library only, no external packages):
+Clone the repository and run with **Python 3** (standard library only, no external packages):
 
 ```bash
+git clone https://github.com/BAOTT569/Map-project-codesys.git
+cd Map-project-codesys
 python server.py
 ```
 
@@ -59,16 +60,20 @@ python server.py
 - If port `5500` is already in use, the script automatically picks an available port and prints the URL in the terminal.
 - Press `Ctrl + C` in the terminal to stop the server.
 
+**Video Guide — Starting the Local Server (`server.py`):**
 
+https://github.com/user-attachments/assets/e3ed357e-bc6d-4541-9116-5f9118ce454a
 
 ### Exporting Data from CODESYS V3.5
 
 #### Step 1: Export & Load PLCopen XML
 1. Open your project in **CODESYS V3.5**.
 2. Select the root `Device` (or `Application`) node in the project tree → go to **Project → Export PLCopenXML...** to save a `.xml` file.
-3. In the web app, click **Nạp PLCopen XML** (or drag and drop the `.xml` file onto the page).
+3. In the web app, click **Load PLCopen XML** (or drag and drop the `.xml` file onto the page).
 
+**Video Guide — Exporting a CODESYS Project:**
 
+https://github.com/user-attachments/assets/ccb6d79a-19f8-4c60-9c45-b8ebe039f1f5
 
 #### Step 2: Extract & Load HMI / WebVisu JSON (Optional)
 Because PLCopen XML does not include full WebVisu coordinates and visual properties, export a native CODESYS `.export` file:
@@ -79,24 +84,25 @@ Because PLCopen XML does not include full WebVisu coordinates and visual propert
    python scripts/extract_hmi_from_export.py path/to/your_project.export codesys_hmi_export.json
    ```
 3. Open the **HMI / WebVisu** tab in the web app:
-   - Click **Nạp HMI JSON** and select the generated `codesys_hmi_export.json`.
-   - *(Optional)* Click **Ảnh visu** and select your `PlcLogic/visu` folder to display background SVGs and equipment icons.
+   - Click **Load HMI JSON** and select the generated `codesys_hmi_export.json`.
+   - *(Optional)* Click **Visu Images** and select your `PlcLogic/visu` folder to display background SVGs and equipment icons.
 
+**Video Guide — Generating the HMI JSON File:**
 
+https://github.com/user-attachments/assets/da153078-5aae-4357-8481-936038ad504e
 
-### Deploying to GitHub Pages
+### Deploying Your Own Copy to GitHub Pages
 
-1. Create an empty repository on GitHub (do not initialize with README or LICENSE).
-2. Run in your project folder:
+1. Push your files to `https://github.com/BAOTT569/Map-project-codesys`:
    ```bash
    git init
    git add .
    git commit -m "Initial release: CODESYS 2D Architecture Mapper"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
+   git remote add origin https://github.com/BAOTT569/Map-project-codesys.git
    git push -u origin main
    ```
-3. Go to **Settings → Pages** → under **Build and deployment**, select Branch **`main`** and folder **`/ (root)`** → click **Save**.
+2. Go to **Settings → Pages** → under **Build and deployment**, select Branch **`main`** and folder **`/ (root)`** → click **Save**.
 
 ### Privacy & Security
 
@@ -126,37 +132,36 @@ Công cụ web 2D tương tác giúp phân tích, dò tín hiệu và trực qua
   - Hỗ trợ nạp thư mục ảnh `visu` (`SVG`/`PNG`/`BMP`) để hiển thị đầy đủ hình nền, biểu tượng thiết bị.
   - Kéo thả (Pan) và phóng to/thu nhỏ (Zoom) tự do trên khung vẽ HMI.
   - Bấm **Tìm PRG / GVL** ngay từ phần tử HMI để nhảy thẳng về đúng khối trên Bản đồ 2D và tự động khóa dò.
+- **Giao diện song ngữ (`VI` / `EN`)**: Chuyển đổi tức thì giữa Tiếng Việt và Tiếng Anh ngay trên thanh công cụ góc phải.
 
 ### Cấu trúc thư mục
 
 ```text
-map-project-codesys/
-├── git/                                             # Ảnh GIF hướng dẫn sử dụng
-│   ├── Cach mo server.gif
-│   ├── Huong dan xuat file projcet codesys.gif
-│   └── Cach xuat file json HMI tu file project.gif
+Map-project-codesys/
+├── index.html                          # Ứng dụng web chính (trình duyệt / GitHub Pages)
+├── server.py                           # Web server cục bộ bằng Python chuẩn (tự mở trình duyệt)
 ├── scripts/
-│   └── extract_hmi_from_export.py                   # Script tách dữ liệu HMI/WebVisu từ file .export
-├── index.html                                       # Ứng dụng web chính (trình duyệt / GitHub Pages)
-├── server.py                                        # Web server cục bộ bằng Python chuẩn (tự mở trình duyệt)
-├── README.md                                        # Tài liệu hướng dẫn song ngữ Anh–Việt
-├── LICENSE                                          # Giấy phép mã nguồn mở MIT
-└── .gitignore                                       # Chặn file dự án PLC nội bộ tránh đẩy nhầm lên GitHub
+│   └── extract_hmi_from_export.py      # Script tách dữ liệu HMI/WebVisu từ file .export
+├── README.md                           # Tài liệu hướng dẫn song ngữ Anh–Việt
+├── LICENSE                             # Giấy phép mã nguồn mở MIT
+└── .gitignore                          # Chặn file dự án PLC nội bộ tránh đẩy nhầm lên GitHub
 ```
 
 ### Cách chạy ứng dụng
 
 #### Cách 1: Chạy trực tuyến qua GitHub Pages (khuyên dùng)
-Sau khi bật GitHub Pages cho repository, mở trực tiếp đường dẫn:
+Mở trực tiếp trên trình duyệt mà không cần cài đặt:
 
 ```text
-https://<ten-tai-khoan>.github.io/<ten-repo>/
+https://baott569.github.io/Map-project-codesys/
 ```
 
 #### Cách 2: Chạy cục bộ (Offline) bằng `server.py`
-Yêu cầu **Python 3** (không cần cài thêm thư viện bên ngoài):
+Clone dự án và chạy bằng **Python 3** (chỉ dùng thư viện chuẩn, không cần cài thêm gói ngoài):
 
 ```bash
+git clone https://github.com/BAOTT569/Map-project-codesys.git
+cd Map-project-codesys
 python server.py
 ```
 
@@ -164,9 +169,11 @@ python server.py
 - Nếu cổng `5500` đang bị chiếm (ví dụ bởi VS Code Live Server), script tự động chọn một cổng trống khác và in đường dẫn ra màn hình terminal.
 - Nhấn `Ctrl + C` trong terminal để dừng server.
 
+**Video hướng dẫn chạy server (`server.py`):**
 
+https://github.com/user-attachments/assets/e3ed357e-bc6d-4541-9116-5f9118ce454a
 
-> **Lưu ý:** Bạn cũng có thể mở trực tiếp file `index.html` bằng trình duyệt (Chrome/Edge), tuy nhiên chạy qua `server.py` sẽ tránh bị cache cũ khi bạn chỉnh sửa mã nguồn.
+> **Lưu ý:** Bạn cũng có thể mở trực tiếp file `index.html` bằng trình duyệt (Chrome/Edge), tuy nhiên chạy qua `server.py` sẽ tránh bị cache cũ khi chỉnh sửa mã nguồn.
 
 ### Hướng dẫn xuất dữ liệu từ CODESYS V3.5
 
@@ -175,7 +182,9 @@ python server.py
 2. Chọn nút gốc `Device` (hoặc `Application`) trên cây dự án → vào menu **Project → Export PLCopenXML...** để lưu ra file `.xml`.
 3. Trên ứng dụng web, bấm **Nạp PLCopen XML** (hoặc kéo thả file `.xml` trực tiếp vào cửa sổ trình duyệt).
 
+**Video hướng dẫn xuất file dự án CODESYS:**
 
+https://github.com/user-attachments/assets/ccb6d79a-19f8-4c60-9c45-b8ebe039f1f5
 
 #### Bước 2: Tách và nạp giao diện HMI / WebVisu (tùy chọn)
 Do chuẩn PLCopen XML không lưu trọn vẹn tọa độ và thuộc tính đồ họa của WebVisu, bạn cần xuất thêm file `.export` gốc của CODESYS:
@@ -189,21 +198,22 @@ Do chuẩn PLCopen XML không lưu trọn vẹn tọa độ và thuộc tính đ
    - Bấm **Nạp HMI JSON** và chọn file `codesys_hmi_export.json` vừa tạo.
    - *(Nếu HMI có hình nền/biểu tượng thiết bị)* Bấm **Ảnh visu** và chọn thư mục `PlcLogic/visu` xuất ra từ thiết bị PLC hoặc thư mục dự án CODESYS.
 
+**Video hướng dẫn tạo file JSON HMI:**
 
+https://github.com/user-attachments/assets/da153078-5aae-4357-8481-936038ad504e
 
-### Tự phát hành lên GitHub & bật GitHub Pages
+### Cập nhật lên GitHub & bật GitHub Pages
 
-1. Tạo một repository trống trên GitHub (không tích tạo sẵn README hay LICENSE).
-2. Mở terminal ngay trong thư mục chứa mã nguồn và chạy:
+1. Đẩy mã nguồn lên repository `https://github.com/BAOTT569/Map-project-codesys`:
    ```bash
    git init
    git add .
    git commit -m "Initial release: CODESYS 2D Architecture Mapper"
    git branch -M main
-   git remote add origin https://github.com/<ten-tai-khoan>/<ten-repo>.git
+   git remote add origin https://github.com/BAOTT569/Map-project-codesys.git
    git push -u origin main
    ```
-3. Vào **Settings → Pages** trên GitHub → ở mục **Build and deployment**, chọn Branch **`main`** và thư mục **`/ (root)`** → bấm **Save**.
+2. Vào **Settings → Pages** trên GitHub → ở mục **Build and deployment**, chọn Branch **`main`** và thư mục **`/ (root)`** → bấm **Save**.
 
 ### Bảo mật & Quyền riêng tư
 
